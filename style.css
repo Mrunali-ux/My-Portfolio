@@ -1,3 +1,18 @@
+* {
+    padding:0px;
+    margin:0px;
+}
+
+.navbar header {
+    height: 60px;
+    background-color: #12152B;
+}
+
+#logo {
+    color: blanchedalmond;
+    font-size: 25px;
+}
+
 body{
     background-color: #0F172A;
 }
