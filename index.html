@@ -17,7 +17,7 @@
   <!-- TODO: update og:image once you replace images/profile.png or add a dedicated social preview image -->
   <meta property="og:image" content="images/profile.png">
 
-  <!-- Apply saved theme before paint to prevent flashing (dark theme by default) -->
+  <!-- Apply saved theme before paint to prevent flashing (dark universe theme by default) -->
   <script>
     if (localStorage.getItem('theme') === 'light') {
       document.documentElement.classList.remove('dark');
@@ -26,7 +26,7 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter (clean body) + Space Mono (technical accents & headings) -->
+  <!-- Google Fonts: Inter (clean body) + Space Mono (technical headings & accents) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -44,11 +44,11 @@
           },
           colors: {
             accent: {
-              300: '#5eead4',
-              400: '#2dd4bf',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
             },
           },
         },
@@ -56,29 +56,79 @@
     };
   </script>
 
-  <!-- Custom CSS for glassmorphism, spotlight borders, typing cursor, scroll progress & animations -->
+  <!-- Custom CSS: Deep Universe Nebula, Glassmorphism, Spotlight Borders, Downward Timeline -->
   <style>
     :root {
-      --accent-teal: #14b8a6;
-      --accent-sky: #0284c7;
-      --accent-indigo: #6366f1;
+      --cosmic-sky: #0284c7;
+      --cosmic-indigo: #4f46e5;
+      --cosmic-violet: #9333ea;
+      --cosmic-cyan: #0891b2;
     }
 
     .dark {
-      --accent-teal: #2dd4bf;
-      --accent-sky: #38bdf8;
-      --accent-indigo: #818cf8;
+      --cosmic-sky: #38bdf8;
+      --cosmic-indigo: #818cf8;
+      --cosmic-violet: #c084fc;
+      --cosmic-cyan: #67e8f9;
     }
 
-    /* Calm signature gradient text */
+    /* Deep cosmic universe sky background (NOT plain green) */
+    .universe-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 15%, rgba(99, 102, 241, 0.08), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 85% 30%, rgba(168, 85, 247, 0.07), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 50% 85%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%);
+    }
+
+    .dark .universe-bg {
+      background:
+        radial-gradient(ellipse 70% 55% at 14% 12%, rgba(99, 102, 241, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 24%, rgba(168, 85, 247, 0.2), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 72% 72%, rgba(236, 72, 153, 0.11), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 22% 82%, rgba(56, 189, 248, 0.18), transparent 65%),
+        linear-gradient(180deg, #02030c 0%, #05071b 38%, #070419 72%, #02030c 100%);
+    }
+
+    /* Slow drifting nebula clouds for living universe depth */
+    @keyframes nebulaDriftA {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(40px, -28px) scale(1.1); opacity: 0.78; }
+    }
+
+    @keyframes nebulaDriftB {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate(-36px, 32px) scale(1.08); opacity: 0.7; }
+    }
+
+    .nebula-a {
+      animation: nebulaDriftA 18s ease-in-out infinite;
+    }
+
+    .nebula-b {
+      animation: nebulaDriftB 22s ease-in-out infinite;
+    }
+
+    /* Cosmic gradient text */
     .text-gradient {
-      background: linear-gradient(120deg, var(--accent-teal), var(--accent-sky) 55%, var(--accent-indigo));
+      background: linear-gradient(120deg, var(--cosmic-sky), var(--cosmic-indigo) 52%, var(--cosmic-violet));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    /* Glassmorphism surface */
+    /* Primary cosmic CTA button */
+    .btn-cosmic {
+      background: linear-gradient(120deg, #38bdf8, #818cf8 55%, #a855f7);
+      color: #020617;
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.32);
+    }
+
+    .btn-cosmic:hover {
+      box-shadow: 0 12px 34px rgba(129, 140, 248, 0.48);
+    }
+
+    /* Glassmorphism Navbar */
     .glass-nav {
       background: rgba(248, 250, 252, 0.78);
       backdrop-filter: blur(14px);
@@ -86,7 +136,33 @@
     }
 
     .dark .glass-nav {
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(3, 5, 18, 0.72);
+    }
+
+    /* Translucent deep-space glass cards so stars & neurons remain visible underneath */
+    .cosmic-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+
+    .dark .cosmic-card {
+      background: rgba(9, 13, 34, 0.56);
+      border: 1px solid rgba(129, 140, 248, 0.22);
+    }
+
+    .dark .cosmic-card:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    /* Band backdrop — stays translucent so the universe + neurons stay richly visible! */
+    .band-glass {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .dark .band-glass {
+      background: rgba(5, 8, 26, 0.24);
     }
 
     /* Top scroll progress indicator */
@@ -97,11 +173,12 @@
       height: 3px;
       width: 0%;
       z-index: 60;
-      background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky), var(--accent-indigo));
-      transition: width 80ms linear;
+      background: linear-gradient(90deg, var(--cosmic-sky), var(--cosmic-indigo), var(--cosmic-violet));
+      box-shadow: 0 0 10px rgba(129, 140, 248, 0.65);
+      transition: width 70ms linear;
     }
 
-    /* Typing cursor blink */
+    /* Typing cursor */
     @keyframes blink {
       0%, 50% { opacity: 1; }
       51%, 100% { opacity: 0; }
@@ -110,14 +187,14 @@
     .typing-cursor {
       display: inline-block;
       margin-left: 2px;
-      color: var(--accent-teal);
+      color: var(--cosmic-sky);
       animation: blink 0.9s infinite;
     }
 
-    /* Subtle pulse for status dot */
+    /* Pulsing status dot */
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.65; }
+      50% { transform: scale(1.3); opacity: 0.65; }
     }
 
     .pulse-dot {
@@ -127,7 +204,7 @@
     /* Scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(24px);
       transition: opacity 0.65s ease-out, transform 0.65s ease-out;
     }
 
@@ -136,7 +213,7 @@
       transform: translateY(0);
     }
 
-    /* Spotlight mouse-tracking border glow on cards (driven by --mx / --my in script.js) */
+    /* Spotlight mouse-tracking border glow on cards */
     .spotlight-card {
       position: relative;
       overflow: hidden;
@@ -148,7 +225,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), rgba(45, 212, 191, 0.45), transparent 60%);
+      background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), rgba(129, 140, 248, 0.65), rgba(56, 189, 248, 0.35) 35%, transparent 65%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -174,7 +251,7 @@
       height: 2px;
       width: 0;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky));
+      background: linear-gradient(90deg, var(--cosmic-sky), var(--cosmic-indigo), var(--cosmic-violet));
       transition: width 0.25s ease;
     }
 
@@ -184,18 +261,18 @@
     }
 
     .nav-link.active {
-      color: var(--accent-teal);
+      color: var(--cosmic-sky);
     }
 
     /* Active filter button */
     .filter-pill.active {
-      background: linear-gradient(120deg, var(--accent-teal), var(--accent-sky));
+      background: linear-gradient(120deg, #38bdf8, #818cf8);
       color: #020617;
       border-color: transparent;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Slide-out mobile menu */
+    /* Slide-out mobile drawer */
     .mobile-drawer {
       transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
@@ -205,95 +282,115 @@
       transform: translateX(0);
     }
 
-    /* Ambient grid backdrop on alternating dark sections */
-    .dot-grid {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-      background-size: 28px 28px;
+    /* =========================================================
+       DOWNWARD SCROLL-DRAWN TIMELINE (Inspired by tim-gesemann.dev)
+       ========================================================= */
+    .exp-orb {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+      transform: scale(0.85);
     }
 
-    .dark .dot-grid {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+    .exp-orb.orb-lit {
+      transform: scale(1.12);
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      border-color: #f8fafc;
+      box-shadow: 0 0 0 6px rgba(129, 140, 248, 0.22), 0 0 26px rgba(56, 189, 248, 0.85), 0 0 42px rgba(168, 85, 247, 0.5);
     }
 
-    /* Offset anchor targets beneath fixed header */
+    .exp-step-card {
+      opacity: 0.72;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .exp-step-card.step-lit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dark .exp-step-card.step-lit {
+      border-color: rgba(129, 140, 248, 0.42);
+      box-shadow: 0 12px 34px rgba(2, 6, 23, 0.55), 0 0 24px rgba(99, 102, 241, 0.14);
+    }
+
+    /* Mobile downward spine fill */
+    #mobile-spine-fill {
+      background: linear-gradient(180deg, #38bdf8, #818cf8, #c084fc);
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.75);
+    }
+
+    /* Scroll target offset for fixed navbar */
     section[id] {
       scroll-margin-top: 4.5rem;
     }
 
     /* Respect reduced-motion preference */
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .pulse-dot,
-      .typing-cursor {
-        animation: none;
-      }
+      html { scroll-behavior: auto; }
+      .reveal, .exp-step-card { opacity: 1; transform: none; transition: none; }
+      .nebula-a, .nebula-b, .pulse-dot, .typing-cursor { animation: none; }
     }
   </style>
 </head>
 
-<body class="font-sans bg-slate-50 text-slate-800 dark:bg-[#020617] dark:text-slate-200 antialiased transition-colors duration-300 selection:bg-accent-400/25 selection:text-accent-700 dark:selection:text-accent-300">
+<body class="font-sans universe-bg text-slate-800 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-indigo-500/30 selection:text-sky-700 dark:selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Fixed Nebula Atmosphere Layers (visible behind stars & neurons) -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="nebula-a hidden dark:block absolute -top-32 -left-24 w-[40rem] h-[40rem] rounded-full bg-indigo-600/20 blur-[120px]"></div>
+    <div class="nebula-b hidden dark:block absolute top-1/3 -right-28 w-[36rem] h-[36rem] rounded-full bg-purple-600/20 blur-[120px]"></div>
+    <div class="nebula-a hidden dark:block absolute -bottom-32 left-1/4 w-[38rem] h-[38rem] rounded-full bg-sky-500/15 blur-[120px]"></div>
+    <div class="hidden dark:block absolute bottom-1/4 right-1/4 w-[24rem] h-[24rem] rounded-full bg-fuchsia-500/10 blur-[110px]"></div>
+  </div>
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Interactive Constellation Particle Background (Pure Vanilla Canvas) -->
+  <!-- Interactive Universe Starfield + Highly Visible Glowing Neurons Canvas -->
   <canvas id="particle-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- =========================================================
        1. FIXED GLASSMORPHISM NAVBAR
        ========================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/70 dark:border-indigo-500/15 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Logo -->
       <a href="#hero" class="font-mono text-xl font-bold tracking-tight text-slate-900 dark:text-white shrink-0">
         MD<span class="text-gradient">.</span>
       </a>
 
       <!-- Desktop Navigation -->
       <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#about" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
-        <a href="#skills" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Skills</a>
-        <a href="#projects" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Projects</a>
-        <a href="#experience" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
-        <a href="#certifications" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Certifications</a>
-        <a href="#contact" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Contact</a>
+        <a href="#about" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Contact</a>
       </nav>
 
-      <!-- Right Controls: Command Palette Trigger, Theme Toggle & Hamburger -->
+      <!-- Controls: Quick Jump, Theme Toggle & Mobile Hamburger -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Quick Jump / Command Palette Button (Ctrl+K) -->
         <button id="cmd-trigger" type="button" aria-label="Open quick command palette"
-          class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-xs text-slate-500 dark:text-slate-400 hover:border-accent-500/50 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+          class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-indigo-500/25 bg-white/70 dark:bg-slate-950/60 text-xs text-slate-500 dark:text-slate-300 hover:border-sky-400/60 transition-colors">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
           </svg>
           <span>Quick jump</span>
-          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">Ctrl K</kbd>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/25 text-slate-500 dark:text-slate-400">Ctrl K</kbd>
         </button>
 
-        <!-- Light / Dark Theme Toggle -->
         <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme"
-          class="p-2 rounded-lg border border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-accent-500/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
-          <!-- Sun icon (dark mode) -->
+          class="p-2 rounded-lg border border-slate-200 dark:border-indigo-500/25 text-slate-600 dark:text-slate-300 hover:border-sky-400/60 hover:bg-slate-100 dark:hover:bg-slate-900/70 transition-colors">
           <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
           </svg>
-          <!-- Moon icon (light mode) -->
           <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
           </svg>
         </button>
 
-        <!-- Mobile Menu Toggle -->
         <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
-          class="lg:hidden p-2 rounded-lg border border-slate-200/80 dark:border-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-accent-500/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-indigo-500/25 text-slate-600 dark:text-slate-300 hover:border-sky-400/60 transition-colors">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -303,10 +400,10 @@
   </header>
 
   <!-- Mobile Slide-Out Overlay & Drawer -->
-  <div id="mobile-overlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-overlay" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
   <nav id="mobile-menu" aria-label="Mobile navigation"
-    class="mobile-drawer fixed top-0 right-0 z-50 h-full w-72 max-w-[82vw] bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 shadow-2xl p-6 flex flex-col lg:hidden">
-    <div class="flex items-center justify-between pb-5 border-b border-slate-200 dark:border-slate-800">
+    class="mobile-drawer fixed top-0 right-0 z-50 h-full w-72 max-w-[82vw] bg-white dark:bg-[#050818] border-l border-slate-200 dark:border-indigo-500/25 shadow-2xl p-6 flex flex-col lg:hidden">
+    <div class="flex items-center justify-between pb-5 border-b border-slate-200 dark:border-indigo-500/20">
       <span class="font-mono text-lg font-bold text-slate-900 dark:text-white">MD<span class="text-gradient">.</span></span>
       <button id="mobile-menu-close" type="button" aria-label="Close navigation menu"
         class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
@@ -317,17 +414,17 @@
     </div>
 
     <div class="flex flex-col gap-2 mt-6 text-base font-medium text-slate-700 dark:text-slate-200">
-      <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">About</a>
-      <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Skills</a>
-      <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Projects</a>
-      <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Experience</a>
-      <a href="#certifications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Certifications</a>
-      <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Contact</a>
+      <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">About</a>
+      <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">Skills</a>
+      <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">Projects</a>
+      <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">Experience</a>
+      <a href="#certifications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">Certifications</a>
+      <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-indigo-500/10 transition-colors">Contact</a>
     </div>
 
-    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-indigo-500/20 space-y-3">
       <button id="mobile-cmd-btn" type="button"
-        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 hover:border-accent-500/50 transition-colors">
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-indigo-500/25 text-sm text-slate-600 dark:text-slate-300 hover:border-sky-400/60 transition-colors">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
         </svg>
@@ -335,7 +432,7 @@
       </button>
       <!-- TODO: add your resume.pdf file to the root folder next to index.html -->
       <a href="resume.pdf" download
-        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent-500 to-sky-500 text-slate-950 font-semibold text-sm">
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-cosmic font-semibold text-sm">
         Download Resume
       </a>
     </div>
@@ -343,50 +440,45 @@
 
   <main class="relative z-10">
     <!-- =========================================================
-         2. FULL-VIEWPORT HERO SECTION
+         2. FULL-VIEWPORT COSMIC HERO
          ========================================================= -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center px-5 sm:px-8 pt-20 pb-16 overflow-hidden">
-      <!-- Subtle soft radial aura -->
-      <div aria-hidden="true" class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] rounded-full bg-gradient-to-r from-accent-500/15 via-sky-500/15 to-indigo-500/15 blur-3xl"></div>
-
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-5 sm:px-8 pt-20 pb-16">
       <div class="relative max-w-4xl mx-auto text-center">
         <!-- Profile Avatar -->
         <!-- TODO: replace images/profile.png with your real portrait photo -->
-        <div class="mx-auto mb-7 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-tr from-accent-400 via-sky-400 to-indigo-400 shadow-lg shadow-sky-500/10">
+        <div class="mx-auto mb-7 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-500 shadow-[0_0_35px_rgba(129,140,248,0.45)]">
           <img src="images/profile.png" alt="Portrait placeholder for Mrunali Dhopte"
             class="w-full h-full object-cover rounded-full bg-slate-950">
         </div>
 
-        <!-- Location Status Pill -->
-        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 backdrop-blur mb-6">
-          <span class="w-2 h-2 rounded-full bg-accent-500 dark:bg-accent-400 pulse-dot" aria-hidden="true"></span>
+        <!-- Location Badge -->
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono cosmic-card text-slate-700 dark:text-sky-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-sky-400 pulse-dot shadow-[0_0_8px_#38bdf8]" aria-hidden="true"></span>
           Nagpur, Maharashtra, India
         </p>
 
         <!-- Name -->
-        <h1 class="font-mono text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+        <h1 class="font-mono text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight drop-shadow-[0_0_24px_rgba(99,102,241,0.28)]">
           Mrunali <span class="text-gradient">Dhopte</span>
         </h1>
 
-        <!-- Dynamic Typing Role Line -->
-        <h2 class="mt-4 font-mono text-base sm:text-xl text-sky-600 dark:text-sky-400 min-h-[1.75rem]" aria-label="Python Developer | AI/ML & Generative AI | Data Analytics">
+        <!-- Dynamic Typing Role -->
+        <h2 class="mt-4 font-mono text-base sm:text-xl text-sky-600 dark:text-sky-300 min-h-[1.75rem]" aria-label="Python Developer | AI/ML & Generative AI | Data Analytics">
           <span id="typing-text">Python Developer</span><span class="typing-cursor" aria-hidden="true">|</span>
         </h2>
 
-        <!-- Static Full Tagline (accessible & clear) -->
-        <p class="mt-2 text-xs sm:text-sm font-mono tracking-wide text-slate-500 dark:text-slate-400">
+        <p class="mt-2 text-xs sm:text-sm font-mono tracking-wide text-slate-500 dark:text-indigo-200/75">
           Python Developer | AI/ML &amp; Generative AI | Data Analytics
         </p>
 
-        <!-- One-Line Intro -->
-        <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
           I build AI solutions that turn data into something useful.
         </p>
 
         <!-- CTA Buttons -->
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a href="#projects"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-accent-500 via-sky-500 to-indigo-500 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 hover:opacity-95 hover:-translate-y-0.5 transition-all">
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl btn-cosmic font-semibold text-sm hover:-translate-y-0.5 transition-all">
             View Projects
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
@@ -395,7 +487,7 @@
 
           <!-- TODO: add your resume.pdf file to the root folder next to index.html -->
           <a href="resume.pdf" download
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-accent-500 dark:hover:border-accent-400 hover:-translate-y-0.5 transition-all">
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl cosmic-card text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-sky-400/70 hover:-translate-y-0.5 transition-all">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
@@ -406,22 +498,21 @@
         <!-- Social Icons -->
         <div class="mt-8 flex items-center justify-center gap-3">
           <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
-            class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-500/50 hover:-translate-y-0.5 transition-all">
+            class="p-3 rounded-xl cosmic-card text-slate-600 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-300 hover:-translate-y-0.5 transition-all">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
             </svg>
           </a>
           <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
-            class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-500/50 hover:-translate-y-0.5 transition-all">
+            class="p-3 rounded-xl cosmic-card text-slate-600 dark:text-slate-200 hover:text-sky-500 dark:hover:text-sky-300 hover:-translate-y-0.5 transition-all">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
             </svg>
           </a>
         </div>
 
-        <!-- Subtle Scroll Hint -->
         <a href="#about" aria-label="Scroll to About section"
-          class="mt-14 inline-flex flex-col items-center gap-1.5 text-xs font-mono text-slate-400 dark:text-slate-500 hover:text-accent-500 transition-colors">
+          class="mt-14 inline-flex flex-col items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-indigo-200/70 hover:text-sky-400 transition-colors">
           <span>scroll</span>
           <svg class="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
@@ -431,21 +522,20 @@
     </section>
 
     <!-- =========================================================
-         3. ABOUT ME + INTERACTIVE DEVELOPER TERMINAL (Unique Feature)
+         3. ABOUT ME + INTERACTIVE TERMINAL
          ========================================================= -->
-    <section id="about" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-sm dot-grid">
+    <section id="about" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex items-center gap-3 mb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">01. About</span>
-          <span class="h-px flex-1 max-w-[120px] bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">01. About</span>
+          <span class="h-px flex-1 max-w-[120px] bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
         </div>
         <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">
           About <span class="text-gradient">Me</span>
         </h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- About Copy (strictly the 2 short paragraphs) -->
-          <div class="lg:col-span-6 spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/75 p-7 sm:p-8 shadow-sm space-y-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div class="lg:col-span-6 spotlight-card cosmic-card rounded-2xl p-7 sm:p-8 shadow-lg space-y-5 text-base sm:text-lg text-slate-600 dark:text-slate-200/90 leading-relaxed">
             <p>
               Final-year B.Tech CSE (Data Science) student at Suryodaya College of Engineering and Technology, Nagpur.
               I build generative AI and machine learning projects using LLMs, semantic search and vector embeddings, and
@@ -458,40 +548,36 @@
             </p>
           </div>
 
-          <!-- UNIQUE FEATURE: Interactive Portfolio Terminal (uses only verified facts) -->
-          <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-200 shadow-xl overflow-hidden font-mono text-xs sm:text-sm">
-            <!-- Terminal Header -->
-            <div class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
+          <!-- Interactive Portfolio Terminal -->
+          <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-indigo-500/30 bg-[#050819]/90 backdrop-blur-md text-slate-200 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
+            <div class="flex items-center justify-between px-4 py-3 bg-[#0a0f2a]/90 border-b border-indigo-500/20">
               <div class="flex items-center gap-2" aria-hidden="true">
                 <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
                 <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-sky-400/80"></span>
               </div>
-              <span class="text-[11px] text-slate-400">mrunali@portfolio: ~</span>
-              <span class="text-[10px] text-accent-400 border border-accent-500/30 px-2 py-0.5 rounded">interactive</span>
+              <span class="text-[11px] text-indigo-200/70">mrunali@portfolio: ~</span>
+              <span class="text-[10px] text-sky-300 border border-sky-400/30 px-2 py-0.5 rounded">interactive</span>
             </div>
 
-            <!-- Terminal Output -->
             <div id="terminal-output" class="p-4 sm:p-5 space-y-2.5 h-60 overflow-y-auto leading-relaxed">
               <p class="text-slate-400">Welcome! Type a command or click a chip below to inspect my profile.</p>
-              <p><span class="text-accent-400">$</span> <span class="text-white">whoami</span></p>
+              <p><span class="text-sky-400">$</span> <span class="text-white">whoami</span></p>
               <p class="text-slate-300 pl-3">Mrunali Dhopte &mdash; Final-year B.Tech CSE (Data Science), Nagpur, Maharashtra, India.</p>
             </div>
 
-            <!-- Quick Command Chips -->
-            <div class="px-4 py-2.5 border-t border-slate-800/80 bg-slate-900/60 flex flex-wrap gap-1.5">
-              <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">skills</button>
-              <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">projects</button>
-              <button type="button" data-cmd="experience" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">experience</button>
-              <button type="button" data-cmd="education" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">education</button>
-              <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">contact</button>
-              <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-accent-500/20 hover:text-accent-300 text-[11px] text-slate-300 transition-colors">help</button>
-              <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-[11px] text-slate-400 transition-colors">clear</button>
+            <div class="px-4 py-2.5 border-t border-indigo-500/20 bg-[#0a0f2a]/70 flex flex-wrap gap-1.5">
+              <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">skills</button>
+              <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">projects</button>
+              <button type="button" data-cmd="experience" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">experience</button>
+              <button type="button" data-cmd="education" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">education</button>
+              <button type="button" data-cmd="contact" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">contact</button>
+              <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded bg-indigo-500/15 hover:bg-sky-500/25 hover:text-sky-200 text-[11px] text-indigo-100 transition-colors">help</button>
+              <button type="button" data-cmd="clear" class="term-chip px-2.5 py-1 rounded bg-slate-800/80 hover:bg-rose-500/25 hover:text-rose-300 text-[11px] text-slate-400 transition-colors">clear</button>
             </div>
 
-            <!-- Terminal Input -->
-            <form id="terminal-form" class="flex items-center gap-2 px-4 py-3 border-t border-slate-800 bg-slate-950">
-              <label for="terminal-input" class="text-accent-400 shrink-0">$</label>
+            <form id="terminal-form" class="flex items-center gap-2 px-4 py-3 border-t border-indigo-500/20 bg-[#040614]">
+              <label for="terminal-input" class="text-sky-400 shrink-0">$</label>
               <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
                 placeholder="Type help, skills, projects..."
                 class="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none text-xs sm:text-sm">
@@ -502,100 +588,99 @@
     </section>
 
     <!-- =========================================================
-         4. TECHNICAL SKILLS (Grouped Tag Chips + Live Search Highlight)
+         4. TECHNICAL SKILLS (Grouped Chips + Live Search)
          ========================================================= -->
-    <section id="skills" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80">
+    <section id="skills" class="py-24 sm:py-28 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
           <div>
             <div class="flex items-center gap-3 mb-3">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">02. Capabilities</span>
-              <span class="h-px w-20 bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">02. Capabilities</span>
+              <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
             </div>
             <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
               Technical <span class="text-gradient">Skills</span>
             </h2>
           </div>
 
-          <!-- UNIQUE FEATURE: Live Skill Finder -->
           <div class="relative w-full sm:w-64">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
             </svg>
             <input id="skill-search" type="search" placeholder="Filter skills..." aria-label="Filter technical skills"
-              class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-accent-500 transition-colors">
+              class="w-full pl-10 pr-4 py-2 rounded-xl cosmic-card text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-colors">
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Generative AI -->
-          <div class="skill-group md:col-span-2 spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm hover:-translate-y-0.5 transition-all">
+          <div class="skill-group md:col-span-2 spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-0.5 transition-all">
             <h3 class="font-mono text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-accent-400 to-sky-400"></span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 shadow-[0_0_8px_#818cf8]"></span>
               Generative AI
             </h3>
             <ul class="flex flex-wrap gap-2">
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Agentic AI Development</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">LLMs</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Prompt Engineering</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">AI Tools</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Semantic Search</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Vector Embeddings</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Knowledge Graphs</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Agentic AI Development</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">LLMs</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Prompt Engineering</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">AI Tools</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Semantic Search</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Vector Embeddings</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Knowledge Graphs</li>
             </ul>
           </div>
 
           <!-- Programming -->
-          <div class="skill-group spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm hover:-translate-y-0.5 transition-all">
+          <div class="skill-group spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-0.5 transition-all">
             <h3 class="font-mono text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-accent-400 to-sky-400"></span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-400 shadow-[0_0_8px_#38bdf8]"></span>
               Programming
             </h3>
             <ul class="flex flex-wrap gap-2">
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Python</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">C++</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">SQL</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">HTML</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">CSS</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Python</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">C++</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">SQL</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">HTML</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">CSS</li>
             </ul>
           </div>
 
           <!-- Data Analysis & ML -->
-          <div class="skill-group md:col-span-2 lg:col-span-1 spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm hover:-translate-y-0.5 transition-all">
+          <div class="skill-group md:col-span-2 lg:col-span-1 spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-0.5 transition-all">
             <h3 class="font-mono text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-accent-400 to-sky-400"></span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-indigo-400 to-purple-400 shadow-[0_0_8px_#c084fc]"></span>
               Data Analysis &amp; ML
             </h3>
             <ul class="flex flex-wrap gap-2">
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Pandas</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">NumPy</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Microsoft Excel</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Data Collection &amp; Research</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Machine Learning Fundamentals</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Pandas</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">NumPy</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Microsoft Excel</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Data Collection &amp; Research</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Machine Learning Fundamentals</li>
             </ul>
           </div>
 
           <!-- Databases -->
-          <div class="skill-group spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm hover:-translate-y-0.5 transition-all">
+          <div class="skill-group spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-0.5 transition-all">
             <h3 class="font-mono text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-accent-400 to-sky-400"></span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-purple-400 shadow-[0_0_8px_#818cf8]"></span>
               Databases
             </h3>
             <ul class="flex flex-wrap gap-2">
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">PostgreSQL</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">MongoDB</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">PostgreSQL</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">MongoDB</li>
             </ul>
           </div>
 
           <!-- Tools -->
-          <div class="skill-group spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm hover:-translate-y-0.5 transition-all">
+          <div class="skill-group spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-0.5 transition-all">
             <h3 class="font-mono text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-accent-400 to-sky-400"></span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r from-purple-400 to-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
               Tools
             </h3>
             <ul class="flex flex-wrap gap-2">
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">Git &amp; GitHub</li>
-              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 transition-all">NVIDIA Jetson Nano</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">Git &amp; GitHub</li>
+              <li class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-500/10 text-slate-800 dark:text-slate-100 border border-indigo-400/20 hover:border-sky-400/60 transition-all">NVIDIA Jetson Nano</li>
             </ul>
           </div>
         </div>
@@ -604,41 +689,40 @@
     </section>
 
     <!-- =========================================================
-         5. FEATURED PROJECTS (Filterable + Detail Modal)
+         5. FEATURED PROJECTS (Filterable + Modal)
          ========================================================= -->
-    <section id="projects" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-sm dot-grid">
+    <section id="projects" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
           <div>
             <div class="flex items-center gap-3 mb-3">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">03. Work</span>
-              <span class="h-px w-20 bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">03. Work</span>
+              <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
             </div>
             <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
               Featured <span class="text-gradient">Projects</span>
             </h2>
           </div>
 
-          <!-- Project Category Filters -->
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-            <button type="button" data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition-all">All</button>
-            <button type="button" data-filter="genai" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-accent-500 transition-all">Generative AI</button>
-            <button type="button" data-filter="ml" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-accent-500 transition-all">Machine Learning</button>
+            <button type="button" data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 transition-all">All</button>
+            <button type="button" data-filter="genai" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Generative AI</button>
+            <button type="button" data-filter="ml" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Machine Learning</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <!-- Project 1: Cognitive Storage System (CSS) -->
-          <article data-category="genai" class="project-card spotlight-card group flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <article data-category="genai" class="project-card spotlight-card cosmic-card group flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
             <!-- TODO: replace images/project1.png with a screenshot of Cognitive Storage System -->
-            <div class="aspect-video overflow-hidden bg-slate-900 border-b border-slate-200 dark:border-slate-800 relative">
+            <div class="aspect-video overflow-hidden bg-slate-950 border-b border-indigo-500/20">
               <img src="images/project1.png" alt="Placeholder illustration representing Cognitive Storage System knowledge graph and semantic search"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
 
             <div class="p-6 flex flex-col flex-1">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-accent-600 dark:text-accent-400">Generative AI</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-300">Generative AI</span>
               </div>
 
               <h3 class="font-mono text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
@@ -649,24 +733,22 @@
                 rather than keywords.
               </p>
 
-              <!-- Tech Tags -->
               <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">LLMs</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Semantic Search</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Vector Embeddings</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Knowledge Graphs</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/25">LLMs</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-400/25">Semantic Search</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-400/25">Vector Embeddings</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/25">Knowledge Graphs</li>
               </ul>
 
-              <!-- Actions -->
-              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+              <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-indigo-500/20 flex items-center justify-between gap-3">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-sky-500 dark:hover:text-sky-300 transition-colors">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
                   </svg>
                   GitHub
                 </a><!-- TODO: add real repo link -->
 
-                <button type="button" data-project="css" class="open-project-modal inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-600 dark:text-accent-400 hover:underline">
+                <button type="button" data-project="css" class="open-project-modal inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-600 dark:text-sky-300 hover:underline">
                   Overview
                   <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
@@ -677,17 +759,17 @@
           </article>
 
           <!-- Project 2: EduPredict -->
-          <article data-category="ml" class="project-card spotlight-card group flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <article data-category="ml" class="project-card spotlight-card cosmic-card group flex flex-col rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
             <!-- TODO: replace images/project2.png with a screenshot of EduPredict -->
-            <div class="aspect-video overflow-hidden bg-slate-900 border-b border-slate-200 dark:border-slate-800 relative">
+            <div class="aspect-video overflow-hidden bg-slate-950 border-b border-indigo-500/20">
               <img src="images/project2.png" alt="Placeholder illustration representing EduPredict student performance prediction"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
 
             <div class="p-6 flex flex-col flex-1">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-400">Machine Learning</span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Machine Learning</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/15 text-slate-700 dark:text-indigo-200 border border-indigo-400/25">
                   Personal Project
                 </span>
               </div>
@@ -699,24 +781,22 @@
                 An ML system that identifies at-risk students early.
               </p>
 
-              <!-- Tech Tags -->
               <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Python</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Pandas</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">NumPy</li>
-                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">PostgreSQL</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/25">Python</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-400/25">Pandas</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-400/25">NumPy</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-400/25">PostgreSQL</li>
               </ul>
 
-              <!-- Actions -->
-              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+              <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-indigo-500/20 flex items-center justify-between gap-3">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-sky-500 dark:hover:text-sky-300 transition-colors">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
                   </svg>
                   GitHub
                 </a><!-- TODO: add real repo link -->
 
-                <button type="button" data-project="edupredict" class="open-project-modal inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-600 dark:text-accent-400 hover:underline">
+                <button type="button" data-project="edupredict" class="open-project-modal inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-600 dark:text-sky-300 hover:underline">
                   Overview
                   <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
@@ -730,127 +810,230 @@
     </section>
 
     <!-- =========================================================
-         6. EXPERIENCE (Vertical Timeline + Filter Tabs)
+         6. EXPERIENCE — DOWNWARD WINDING SCROLL-DRAWN TIMELINE
+            (Inspired by tim-gesemann.dev: SVG path draws downward
+             as you scroll, lighting up each milestone orb!)
          ========================================================= -->
-    <section id="experience" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80">
+    <section id="experience" class="py-24 sm:py-32 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-14">
           <div>
             <div class="flex items-center gap-3 mb-3">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">04. Journey</span>
-              <span class="h-px w-20 bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">04. Journey</span>
+              <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
             </div>
             <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Experience
+              Experience <span class="text-gradient">Timeline</span>
             </h2>
+            <p class="mt-2 text-sm text-slate-500 dark:text-indigo-200/70">Scroll down to follow the path through my internships and leadership roles.</p>
           </div>
 
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter experience timeline">
-            <button type="button" data-exp-filter="all" class="exp-filter-btn filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition-all">All</button>
-            <button type="button" data-exp-filter="internship" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-accent-500 transition-all">Internships</button>
-            <button type="button" data-exp-filter="leadership" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-accent-500 transition-all">Leadership</button>
+            <button type="button" data-exp-filter="all" class="exp-filter-btn filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 transition-all">All</button>
+            <button type="button" data-exp-filter="internship" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Internships</button>
+            <button type="button" data-exp-filter="leadership" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Leadership</button>
           </div>
         </div>
 
-        <ol class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-10">
-          <!-- Timeline Item 1: Microsoft AI Internship Training Program -->
-          <li data-exp-type="internship" class="exp-item pl-8 relative">
-            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-tr from-accent-400 to-sky-400 ring-4 ring-slate-50 dark:ring-[#020617]"></span>
-            <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm transition-all">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                <div>
-                  <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Microsoft AI Internship Training Program</h3>
-                  <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mt-0.5">Nirmaan Organization &middot; Nagpur (On-site)</p>
-                </div>
-                <span class="shrink-0 inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">
-                  Jul 2026 &ndash; Dec 2026
-                </span>
-              </div>
-              <ul class="mt-4 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
-                <li>Selected for a competitive applied-AI program; built and delivered 5 end-to-end AI projects spanning classical ML and applied generative AI.</li>
-                <li>Deployed and benchmarked AI workloads on NVIDIA Jetson Nano, gaining hands-on edge-computing and model-optimisation experience.</li>
-              </ul>
-            </div>
-          </li>
+        <!-- Timeline Wrapper -->
+        <div id="timeline-wrapper" class="relative">
+          <!-- Desktop Downward Winding S-Curve SVG Spine (drawn on scroll by script.js) -->
+          <svg id="desktop-timeline-svg" aria-hidden="true"
+            class="hidden lg:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-full w-40 overflow-visible"
+            viewBox="0 0 160 1000" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="spineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+              <filter id="spineGlow" x="-40%" y="-10%" width="180%" height="120%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Faint dashed guide track -->
+            <path d="M 80 0 C 80 85, 132 100, 80 185 C 28 270, 132 325, 80 415 C 28 505, 132 560, 80 650 C 28 740, 132 795, 80 885 C 50 935, 80 970, 80 1000"
+              fill="none" stroke="rgba(129, 140, 248, 0.25)" stroke-width="2.5" stroke-dasharray="6 8" vector-effect="non-scaling-stroke" />
+            <!-- Glowing animated progress stroke drawn downward as you scroll -->
+            <path id="desktop-spine-path"
+              d="M 80 0 C 80 85, 132 100, 80 185 C 28 270, 132 325, 80 415 C 28 505, 132 560, 80 650 C 28 740, 132 795, 80 885 C 50 935, 80 970, 80 1000"
+              fill="none" stroke="url(#spineGrad)" stroke-width="3.5" stroke-linecap="round"
+              filter="url(#spineGlow)" vector-effect="non-scaling-stroke" />
+          </svg>
 
-          <!-- Timeline Item 2: InAmigos Foundation -->
-          <li data-exp-type="internship" class="exp-item pl-8 relative">
-            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-tr from-accent-400 to-sky-400 ring-4 ring-slate-50 dark:ring-[#020617]"></span>
-            <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm transition-all">
-              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                <div>
-                  <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Data Research &amp; Analysis Intern</h3>
-                  <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mt-0.5">InAmigos Foundation</p>
-                </div>
-                <span class="shrink-0 inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">
-                  Oct 19 &ndash; Nov 1, 2026
-                </span>
-              </div>
-              <ul class="mt-4 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
-                <li>Researched 10 NGOs across education, healthcare, women empowerment and environmental sustainability; organised the data in structured Excel spreadsheets.</li>
-                <li>Prepared an AI-powered data analysis report on AI tools in social impact research.</li>
-                <li>Compiled 15+ student opportunities across India.</li>
-                <li>Proposed 5 data-driven strategies for NGO outreach, volunteer engagement, fundraising and digital presence.</li>
-              </ul>
-            </div>
-          </li>
+          <!-- Mobile Left-Aligned Downward Vertical Spine -->
+          <div aria-hidden="true" class="lg:hidden absolute top-0 bottom-0 left-[15px] w-[3px] rounded-full bg-indigo-500/20 overflow-hidden">
+            <div id="mobile-spine-fill" class="w-full h-0 rounded-full transition-[height] duration-100"></div>
+          </div>
 
-          <!-- Timeline Item 3: Leadership -->
-          <li data-exp-type="leadership" class="exp-item pl-8 relative">
-            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-400 ring-4 ring-slate-50 dark:ring-[#020617]"></span>
-            <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm transition-all">
-              <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white mb-4">Leadership</h3>
-              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-600 dark:text-slate-300">
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">Co-Organizer &amp; PR Head</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">Central India Hackathon</span>
-                  <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Dec 2025 &ndash; Present</span>
-                </li>
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">Vice President</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">Data Science Department, DSSA</span>
-                  <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Jul 2025 &ndash; Present</span>
-                </li>
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">Lead &amp; Anchor</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">Central India Hackathon</span>
-                  <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">May &ndash; Jun 2025</span>
-                </li>
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">PR &amp; Social Media</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">Hack4Maha</span>
-                </li>
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">Socials &amp; PR</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">Hack4Brahma</span>
-                </li>
-                <li class="flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
-                  <span class="font-semibold text-slate-900 dark:text-white">Volunteer</span>
-                  <span class="text-accent-600 dark:text-accent-400 mt-0.5">CodeHunt</span>
-                </li>
-              </ul>
-            </div>
-          </li>
-        </ol>
+          <!-- Alternating Downward Milestone Rows -->
+          <ol class="relative space-y-12 lg:space-y-16 py-4">
+
+            <!-- Milestone 1: Microsoft AI Internship Training Program (Left on desktop) -->
+            <li data-exp-type="internship" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <!-- Orb Node -->
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-indigo-400/70 z-10"></span>
+
+              <!-- Card (Left) -->
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 sm:p-7 shadow-lg lg:text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">Internship</span>
+                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Jul 2026 &ndash; Dec 2026</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Microsoft AI Internship Training Program</h3>
+                <p class="text-sm font-medium text-sky-600 dark:text-sky-300 mt-1">Nirmaan Organization &middot; Nagpur (On-site)</p>
+                <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+                  <li>Selected for a competitive applied-AI program; built and delivered 5 end-to-end AI projects spanning classical ML and applied generative AI.</li>
+                  <li>Deployed and benchmarked AI workloads on NVIDIA Jetson Nano, gaining hands-on edge-computing and model-optimisation experience.</li>
+                </ul>
+              </div>
+
+              <!-- Big Date Callout (Right on desktop) -->
+              <div class="hidden lg:flex flex-col items-start pl-4">
+                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">2026</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Jul 2026 &ndash; Dec 2026</span>
+                <span class="font-mono text-xs text-slate-400 dark:text-slate-400 mt-0.5">Nagpur (On-site)</span>
+              </div>
+            </li>
+
+            <!-- Milestone 2: InAmigos Foundation (Right on desktop) -->
+            <li data-exp-type="internship" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-indigo-400/70 z-10"></span>
+
+              <!-- Big Date Callout (Left on desktop) -->
+              <div class="hidden lg:flex flex-col items-end pr-4 text-right">
+                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Oct 2026</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Oct 19 &ndash; Nov 1, 2026</span>
+                <span class="font-mono text-xs text-slate-400 dark:text-slate-400 mt-0.5">InAmigos Foundation</span>
+              </div>
+
+              <!-- Card (Right) -->
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 sm:p-7 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">Internship</span>
+                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Oct 19 &ndash; Nov 1, 2026</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Data Research &amp; Analysis Intern</h3>
+                <p class="text-sm font-medium text-sky-600 dark:text-sky-300 mt-1">InAmigos Foundation</p>
+                <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+                  <li>Researched 10 NGOs across education, healthcare, women empowerment and environmental sustainability; organised the data in structured Excel spreadsheets.</li>
+                  <li>Prepared an AI-powered data analysis report on AI tools in social impact research.</li>
+                  <li>Compiled 15+ student opportunities across India.</li>
+                  <li>Proposed 5 data-driven strategies for NGO outreach, volunteer engagement, fundraising and digital presence.</li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Milestone 3: Co-Organizer & PR Head, CIH (Left on desktop) -->
+            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
+
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Dec 2025 &ndash; Present</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Co-Organizer &amp; PR Head</h3>
+                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Central India Hackathon</p>
+              </div>
+
+              <div class="hidden lg:flex flex-col items-start pl-4">
+                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Dec 2025</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Dec 2025 &ndash; Present</span>
+              </div>
+            </li>
+
+            <!-- Milestone 4: Vice President, DSSA (Right on desktop) -->
+            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
+
+              <div class="hidden lg:flex flex-col items-end pr-4 text-right">
+                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Jul 2025</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Jul 2025 &ndash; Present</span>
+              </div>
+
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Jul 2025 &ndash; Present</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Vice President</h3>
+                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Data Science Department, DSSA</p>
+              </div>
+            </li>
+
+            <!-- Milestone 5: Lead & Anchor, CIH (Left on desktop) -->
+            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
+
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">May &ndash; Jun 2025</span>
+                </div>
+                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Lead &amp; Anchor</h3>
+                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Central India Hackathon</p>
+              </div>
+
+              <div class="hidden lg:flex flex-col items-start pl-4">
+                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">May 2025</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">May &ndash; Jun 2025</span>
+              </div>
+            </li>
+
+            <!-- Milestone 6: Hackathon & Community Roles (Right on desktop) -->
+            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
+
+              <div class="hidden lg:flex flex-col items-end pr-4 text-right">
+                <span class="font-mono text-2xl font-bold text-gradient tracking-tight">Community</span>
+                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Hackathons &amp; PR</span>
+              </div>
+
+              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
+                <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30 mb-3">Community &amp; Leadership</span>
+                <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
+                  <li class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200/50 dark:border-indigo-500/15">
+                    <span class="font-semibold">PR &amp; Social Media</span>
+                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">Hack4Maha</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200/50 dark:border-indigo-500/15">
+                    <span class="font-semibold">Socials &amp; PR</span>
+                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">Hack4Brahma</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-3">
+                    <span class="font-semibold">Volunteer</span>
+                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">CodeHunt</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================
          7. EDUCATION
          ========================================================= -->
-    <section id="education" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-sm dot-grid">
+    <section id="education" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex items-center gap-3 mb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">05. Academics</span>
-          <span class="h-px w-20 bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">05. Academics</span>
+          <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
         </div>
         <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">
           Education
         </h2>
 
-        <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/85 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="spotlight-card cosmic-card rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="flex items-start gap-4">
-            <div class="p-3 rounded-xl bg-gradient-to-tr from-accent-500/15 to-sky-500/15 text-accent-600 dark:text-accent-400 border border-accent-500/20 shrink-0" aria-hidden="true">
+            <div class="p-3 rounded-xl bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 text-sky-600 dark:text-sky-300 border border-indigo-400/30 shrink-0" aria-hidden="true">
               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
               </svg>
@@ -862,7 +1045,7 @@
               </p>
             </div>
           </div>
-          <span class="shrink-0 inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">
+          <span class="shrink-0 inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs font-mono bg-indigo-500/15 text-slate-700 dark:text-indigo-200 border border-indigo-400/25">
             Sep 2023 &ndash; Jun 2027
           </span>
         </div>
@@ -872,19 +1055,19 @@
     <!-- =========================================================
          8. CERTIFICATIONS & ACHIEVEMENTS
          ========================================================= -->
-    <section id="certifications" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80">
+    <section id="certifications" class="py-24 sm:py-28 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex items-center gap-3 mb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">06. Recognition</span>
-          <span class="h-px w-20 bg-gradient-to-r from-accent-500/60 to-transparent"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">06. Recognition</span>
+          <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
         </div>
         <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">
           Certifications &amp; <span class="text-gradient">Achievements</span>
         </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm flex items-start gap-4">
-            <div class="p-3 rounded-xl bg-gradient-to-tr from-accent-500/15 to-sky-500/15 text-accent-600 dark:text-accent-400 border border-accent-500/20 shrink-0" aria-hidden="true">
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 text-sky-600 dark:text-sky-300 border border-indigo-400/30 shrink-0" aria-hidden="true">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />
               </svg>
@@ -897,8 +1080,8 @@
             </div>
           </div>
 
-          <div class="spotlight-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 shadow-sm flex items-start gap-4">
-            <div class="p-3 rounded-xl bg-gradient-to-tr from-sky-500/15 to-indigo-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20 shrink-0" aria-hidden="true">
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 text-indigo-600 dark:text-purple-300 border border-purple-400/30 shrink-0" aria-hidden="true">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
               </svg>
@@ -917,24 +1100,24 @@
     <!-- =========================================================
          9. CONTACT
          ========================================================= -->
-    <section id="contact" class="py-24 sm:py-28 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 backdrop-blur-sm dot-grid">
+    <section id="contact" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">07. Contact</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">07. Contact</span>
         <h2 class="mt-3 font-mono text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
           Let's work <span class="text-gradient">together</span>
         </h2>
 
         <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a href="mailto:mrunalidhopte300@gmail.com"
-            class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white font-mono text-xs sm:text-sm shadow-sm hover:border-accent-500 transition-colors break-all">
-            <svg class="w-4 h-4 text-accent-600 dark:text-accent-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl cosmic-card text-slate-900 dark:text-white font-mono text-xs sm:text-sm shadow-lg hover:border-sky-400 transition-colors break-all">
+            <svg class="w-4 h-4 text-sky-500 dark:text-sky-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
             </svg>
             mrunalidhopte300@gmail.com
           </a>
 
           <button id="copy-email-btn" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-mono font-medium transition-colors">
+            class="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-slate-800 dark:text-indigo-100 text-xs sm:text-sm font-mono font-medium transition-colors">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
             </svg>
@@ -944,7 +1127,7 @@
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-accent-500 via-sky-500 to-indigo-500 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 hover:opacity-95 hover:-translate-y-0.5 transition-all">
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl btn-cosmic font-semibold text-sm hover:-translate-y-0.5 transition-all">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
             </svg>
@@ -952,7 +1135,7 @@
           </a>
 
           <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-accent-500 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-sm hover:-translate-y-0.5 transition-all">
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl cosmic-card text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-sky-400 hover:-translate-y-0.5 transition-all">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
             </svg>
@@ -964,25 +1147,22 @@
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm font-mono text-slate-500 dark:text-slate-400 bg-slate-50/90 dark:bg-[#020617]/90">
+  <footer class="relative z-10 border-t border-slate-200/70 dark:border-indigo-500/15 py-8 text-center text-sm font-mono text-slate-500 dark:text-indigo-200/65 bg-white/50 dark:bg-[#02030c]/70 backdrop-blur-sm">
     <p>&copy; 2026 Mrunali Dhopte</p>
   </footer>
 
   <!-- Floating Back-to-Top Button -->
   <button id="back-to-top" type="button" aria-label="Scroll back to top"
-    class="fixed bottom-6 right-6 z-40 p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur opacity-0 pointer-events-none translate-y-3 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-all">
+    class="fixed bottom-6 right-6 z-40 p-3 rounded-xl cosmic-card text-slate-700 dark:text-sky-200 shadow-lg opacity-0 pointer-events-none translate-y-3 hover:border-sky-400 transition-all">
     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
     </svg>
   </button>
 
-  <!-- =========================================================
-       UNIQUE FEATURE: PROJECT OVERVIEW MODAL
-       (Displays only verified facts from your prompt)
-       ========================================================= -->
-  <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="relative w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+  <!-- Project Overview Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-[#02030c]/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-xl rounded-2xl border border-indigo-400/30 bg-white dark:bg-[#080c24] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-indigo-500/20">
         <h3 id="modal-title" class="font-mono text-lg font-bold text-slate-900 dark:text-white pr-4"></h3>
         <button id="close-project-modal" type="button" aria-label="Close project details"
           class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -995,18 +1175,16 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       UNIQUE FEATURE: COMMAND PALETTE (Ctrl+K / Cmd+K)
-       ========================================================= -->
-  <div id="cmd-modal" class="fixed inset-0 z-[75] hidden items-start justify-center pt-[14vh] px-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Quick command palette">
-    <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
+  <!-- Quick Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-[75] hidden items-start justify-center pt-[14vh] px-4 bg-[#02030c]/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="w-full max-w-lg rounded-2xl border border-indigo-400/30 bg-white dark:bg-[#080c24] shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-indigo-500/20">
         <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
         </svg>
         <input id="cmd-input" type="text" placeholder="Jump to section, toggle theme, copy email..." autocomplete="off"
           class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
-        <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">Esc</kbd>
+        <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-indigo-500/25">Esc</kbd>
       </div>
       <ul id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-sm"></ul>
     </div>
