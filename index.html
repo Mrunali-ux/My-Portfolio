@@ -1,210 +1,689 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Mrunali Dhopte | Portfolio </title>
-    
-    <meta name="description" content="Mrunali Dhopte Aspiring Data Analyst & Web Developer. Portfolio showcasing projects, skills, and experience.">
-    <meta property="og:title" content="Mrunali Dhopte | Portfolio">
-    <meta property="og:description" content="Aspiring Data Analyst | Web Developer">
-    
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>Mrunali Dhopte | Python Developer, AI/ML &amp; Data Analytics</title>
+  <meta name="description" content="Portfolio of Mrunali Dhopte — Python Developer, AI/ML &amp; Generative AI enthusiast, and Data Analytics student building AI solutions that turn data into something useful.">
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mrunali Dhopte | Python Developer, AI/ML &amp; Data Analytics">
+  <meta property="og:description" content="I build AI solutions that turn data into something useful. Explore my projects, skills, and experience in Generative AI, ML, and Data Analytics.">
+  <meta property="og:url" content="https://mrunali-ux.github.io/">
+  <!-- TODO: update og:image once you replace images/profile.png or add a dedicated social preview image -->
+  <meta property="og:image" content="images/profile.png">
+
+  <!-- Apply saved theme before paint to prevent a flash of wrong theme (dark by default) -->
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <!-- Single Clean Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal custom styles for scroll fade-in, active nav state, and subtle hero gradient drift -->
+  <style>
+    /* Reveal-on-scroll utility controlled by IntersectionObserver in script.js */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active navigation link highlight */
+    .nav-link.active {
+      color: #0d9488; /* accent-600 for light mode */
+    }
+
+    .dark .nav-link.active {
+      color: #2dd4bf; /* accent-400 for dark mode */
+    }
+
+    /* Gentle animated radial glow behind hero */
+    @keyframes floatGlow {
+      0%, 100% {
+        transform: translate(-50%, 0) scale(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translate(-48%, 16px) scale(1.06);
+        opacity: 0.75;
+      }
+    }
+
+    .hero-glow {
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+
+    /* Respect user's reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-glow {
+        animation: none;
+      }
+    }
+
+    /* Offset anchor targets so the sticky navbar doesn't cover section headings */
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+  </style>
 </head>
 
-<body>
-    <!-- Header Navbar  -->
-    <header class="navbar">
-        <div class="logo">Mrunali <span>Dev</span> </div>
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#achievements">Achievements</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <!-- <button class="toggle-btn" id="toggleBtn" aria-label="Toggle Menu">☰</button> -->
-        <button class="toggle-btn" id="toggleBtn" aria-label="Toggle Menu">☰</button>
-    </header>
-    <!-- Main Content  -->
-    <main>
-        <!-- Home Section  -->
-        <section id="home">
-            <h1> Hello, I'm Mrunali Dhopte </h1>
-            <p> Aspiring Data Analyst | Web Developer <br>
-                Building Projects | Solving Problems | Learning Every Day </p>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-accent-500/25 selection:text-accent-700 dark:selection:text-accent-200">
 
-            <div class="cta-buttons">
+  <!-- =========================================================
+       1. STICKY NAVBAR
+       Edit navigation links below if you add or rename sections.
+       ========================================================= -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 rounded-md px-1">
+        MD<span class="text-accent-600 dark:text-accent-400">.</span>
+      </a>
 
-                <a href="https://www.hackerrank.com/profile/7striker734" target="_blank"
-                    rel="noopener noreferrer">Hacker Rank</a>
-                <a href="https://www.geeksforgeeks.org/profile/7strikwa95?tab=activity" target="_blank"
-                    rel="noopener noreferrer">Geeks of Geeks</a>
-                <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa/" target="_blank"
-                    rel="noopener noreferrer">Linkedin</a>
-                <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer">Github</a>
-                <a href="https://x.com/dho77594" target="_blank" rel="noopener noreferrer">X</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Contact</a>
+      </nav>
 
-            </div>
-        </section>
-        <!-- About Section  -->
-        <section id="about">
-            <div class="about-content">
-                <h2> About Me </h2>
-                <p>
-                    Hi, I'm <b>Mrunali Dhopte</b> , a third-year B.Tech Computer Science (Data Science) student
-                    passionate about building technology that creates real-world impact. I enjoy solving problems
-                    through software development and AI-driven solutions while continuously exploring new technologies.
-                </p>
+      <!-- Right Controls: Theme Toggle & Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme"
+          class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0-1.414-1.414M7.05 7.05 5.636 5.636M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
 
-                <p>Beyond coding, I'm an active contributor to the tech community, having volunteered and taken
-                    leadership roles in hackathons and technical events, where I gained experience in public relations,
-                    event coordination, outreach, and team collaboration.</p>
-
-                <p>Currently, I'm strengthening my skills in <b>Python</b>, the <b>MERN Stack</b>, and <b>Data
-                        Structures & Algorithms in C++</b> , with the goal of becoming a skilled software engineer and
-                    data professional. I enjoy building meaningful projects, participating in hackathons, and learning
-                    something new every day.</p>
-
-
-            </div>
-
-        </section>
-        <section id="skills">
-            <h2> Skills</h2>
-
-            <h3>Languages</h3>
-            <ul>
-                <li>Python</li>
-                <li>C++</li>
-                <li>JavaScript</li>
-                <li>HTML & CSS</li>
-            </ul>      
-
-            <h3>Web Development</h3>
-            <ul>
-                <li>MongoDB</li>
-                <li>Express.js</li>
-                <li>React</li>
-                <li>Node.js</li>
-            </ul>
-
-            <h3>CS Fundamentals</h3>
-            <ul>
-                <li>Data Structures & Algorithms</li>
-                <li>Object-Oriented Programming</li>
-                <li>Database Management Systems</li>
-                <li>Operating Systems</li>
-            </ul>
-
-            <h3>Tools</h3>
-            <ul>
-                <li>Git & Github</li>
-                <li>VS Code</li>
-            </ul>
-          </section>
-        <section id="projects"> </section>
-        <section id="experience">
-           <h2>Experience</h2>
-           <div>
-            <h3>Vice President</h3>
-            <p><b>Department Forum</b> | 2025 - 2026</p>
-            <ul>
-                <li>Led department forum initiatives and coordinated with faculty and student members.</li>
-                <li>Organised a unique event "Innovator's Quest" in College.</li>         
-            </ul>
-           </div>  
-           <div>
-            <h3>Extended Member</h3>
-            <p><b>GDG on Campus , GHRCE</b> |  November 2025 - April 2026</p>
-            <ul>
-                <li>Contributing to Google Developer Groups campus community tech events and initiatives.</li>
-            </ul>
-           </div>
-           <div>
-            <h3>Co-Organizer & PR Head</h3>
-            <p><b>Central India Hackathon 3.0</b> |January 2026 </p>
-            <ul>
-                <li>Co-organized an SDG-based hackathon that holds a record in the Indian Book of Records.</li>
-                <li>Led the PR team — handling outreach, promotions, and communication strategy to drive participation.</li>
-                <li>Coordinated with sponsors, participants, and the organizing team for event logistics.</li>
-            </ul>
-           </div> 
-           <div>
-            <h3>PR Co-Head</h3>
-            <p><b>Hack4Brahma</b> | March 2025 - July 2025</p>
-            <ul>
-                <li>Co-led the Public Relations team, handling outreach and promotions to drive participation.</li>
-            </ul>
-           </div> 
-           <div>
-            <h3>Anchor & Volunteer </h3>
-            <p><b>Central India Hackathon 2.0</b> | May 2025 - June 2025</p>
-            <ul>
-                <li>Hosted/anchored the event and supported on-ground operations as a volunteer.</li>
-            </ul>
-           </div>
-           <div>
-            <h3>PR Volunteer</h3>
-            <p><b>Central India Hackathon 1.0</b> | January 2025 - February 2025</p>
-            <ul>
-                <li>Supported the PR team with outreach and event promotion.</li>
-            </ul>
-           </div>
-           <div>
-            <h3>PR Volunteer</h3>
-            <p><b>Codehunt Hackathon</b> | November 2024 - February 2025</p>
-            <ul>
-                <li>Assisted the PR team with participant outreach and event promotion.</li>
-            </ul>
-           </div>
-        </section>
-        <section id="achievements"> </section>
-       <section id="contact">
-    <h2>Get In Touch</h2>
-    <p>Have a project in mind or just want to connect? Feel free to reach out.</p>
-
-    <!-- Availability line - edit this to say whatever's true for you -->
-    <p class="availability">🟢 Currently open to internships and freelance opportunities.</p>
-
-    <!-- Resume button - update the href once you have a resume.pdf in your project folder -->
-    <a href="resume.pdf" class="btn btn-secondary" download>Download Resume</a>
-
-    <!-- Direct email - keep this as a reliable fallback even with the form below -->
-    <p>
-        <b>Email : </b>
-        <a href="mailto:mrunalidhopte300@gmail.com">mrunalidhopte300@gmail.com</a>
-    </p>
-
-    
-    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-        <button type="submit" class="btn btn-secondary">Send Message</button>
-    </form>
-
-    <div class="social-links">
-        <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa/" target="_blank" rel="noopener noreferrer">Linkedin</a>
-        <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer">Github</a>
-        <a href="https://x.com/dho77594" target="_blank" rel="noopener noreferrer">X</a>
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+          class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+          <svg id="menu-open-icon" class="w-5 h-5 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
-</section>
 
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950 px-5 py-4">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+        <a href="#about" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
+        <a href="#certifications" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Certifications</a>
+        <a href="#contact" class="nav-link py-1.5 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Contact</a>
+      </div>
+    </nav>
+  </header>
 
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         Lightweight particle canvas + subtle animated teal glow.
+         ========================================================= -->
+    <section id="hero" class="relative overflow-hidden">
+      <!-- Subtle decorative background glow -->
+      <div aria-hidden="true" class="hero-glow pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full bg-accent-400/20 dark:bg-accent-500/15 blur-3xl"></div>
+      <!-- Lightweight floating particle canvas (drawn by script.js) -->
+      <canvas id="hero-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
 
-    </main>
-
-    <footer>
-          <p>&copy; 2026 Mrunali Dhopte. All rights reserved. </p>
-          <p>
-            <a href="#home">Back to Top</a>
+      <div class="relative max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+        <!-- Hero Text -->
+        <div class="flex-1 text-center md:text-left">
+          <!-- Location badge -->
+          <p class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-accent-700 dark:text-accent-300 bg-accent-500/10 border border-accent-500/20 px-3.5 py-1.5 rounded-full mb-6">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+            Nagpur, Maharashtra, India
           </p>
-    </footer>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Mrunali Dhopte
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg font-medium text-accent-600 dark:text-accent-400">
+            Python Developer | AI/ML &amp; Generative AI | Data Analytics
+          </p>
+
+          <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto md:mx-0 leading-relaxed">
+            I build AI solutions that turn data into something useful.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3.5">
+            <a href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 font-semibold text-sm shadow-sm shadow-accent-600/20 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+              View Projects
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <!-- TODO: add your resume.pdf file to the root folder next to index.html -->
+            <a href="resume.pdf" download
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-accent-500 dark:hover:border-accent-400 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Download Resume
+            </a>
+          </div>
+
+          <!-- Social Icon Links -->
+          <div class="mt-7 flex items-center justify-center md:justify-start gap-3">
+            <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-500/50 transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"
+              class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-500/50 transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Photo Placeholder -->
+        <div class="shrink-0">
+          <!-- TODO: replace images/profile.png with your real portrait photo -->
+          <div class="w-44 h-44 sm:w-56 sm:h-56 rounded-full p-1.5 bg-gradient-to-br from-accent-400/70 via-slate-300/40 to-accent-600/70 dark:from-accent-400/60 dark:via-slate-700/40 dark:to-accent-600/60 shadow-lg shadow-slate-900/10 dark:shadow-slate-950/60">
+            <img src="images/profile.png" alt="Portrait placeholder for Mrunali Dhopte"
+              class="w-full h-full object-cover rounded-full bg-slate-900">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME
+         ========================================================= -->
+    <section id="about" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">About</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">About Me</h2>
+
+          <div class="space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>
+              Final-year B.Tech CSE (Data Science) student at Suryodaya College of Engineering and Technology, Nagpur.
+              I build generative AI and machine learning projects using LLMs, semantic search and vector embeddings, and
+              I have interned in applied AI and data analysis.
+            </p>
+            <p>
+              I also lead community and hackathon efforts as Co-Organizer &amp; PR Head of Central India Hackathon and
+              Vice President of the Data Science Student Association. I'm looking for entry-level opportunities in AI,
+              data and software development.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TECHNICAL SKILLS
+         Grouped tag chips inside clean rounded cards.
+         ========================================================= -->
+    <section id="skills" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Capabilities</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">Technical Skills</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Generative AI -->
+          <div class="md:col-span-2 lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              Generative AI
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Agentic AI Development</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">LLMs</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Prompt Engineering</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">AI Tools</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Semantic Search</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Vector Embeddings</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Knowledge Graphs</li>
+            </ul>
+          </div>
+
+          <!-- Programming -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              Programming
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Python</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">C++</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">SQL</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">HTML</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">CSS</li>
+            </ul>
+          </div>
+
+          <!-- Data Analysis & ML -->
+          <div class="md:col-span-2 lg:col-span-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              Data Analysis &amp; ML
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Pandas</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">NumPy</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Microsoft Excel</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Data Collection &amp; Research</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Machine Learning Fundamentals</li>
+            </ul>
+          </div>
+
+          <!-- Databases -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              Databases
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">PostgreSQL</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">MongoDB</li>
+            </ul>
+          </div>
+
+          <!-- Tools -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              Tools
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">Git &amp; GitHub</li>
+              <li class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 hover:border-accent-500/50 transition-colors">NVIDIA Jetson Nano</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FEATURED PROJECTS
+         ========================================================= -->
+    <section id="projects" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Work</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">Featured Projects</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Project 1: Cognitive Storage System (CSS) -->
+          <article class="group flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all duration-300">
+            <!-- TODO: replace images/project1.png with a screenshot of Cognitive Storage System -->
+            <div class="aspect-video overflow-hidden bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+              <img src="images/project1.png" alt="Placeholder illustration representing Cognitive Storage System knowledge graph and semantic search"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                Cognitive Storage System (CSS)
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                Applies LLMs, semantic search, vector embeddings and knowledge graphs to retrieve files by meaning
+                rather than keywords.
+              </p>
+
+              <!-- Tech Tags -->
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">LLMs</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Semantic Search</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Vector Embeddings</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Knowledge Graphs</li>
+              </ul>
+
+              <!-- Action Button -->
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  GitHub
+                </a><!-- TODO: add real repo link -->
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: EduPredict -->
+          <article class="group flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all duration-300">
+            <!-- TODO: replace images/project2.png with a screenshot of EduPredict -->
+            <div class="aspect-video overflow-hidden bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+              <img src="images/project2.png" alt="Placeholder illustration representing EduPredict student performance prediction"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Personal Project
+                </span>
+              </div>
+
+              <h3 class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+                EduPredict: AI-Based Student Performance &amp; Early Risk Prediction
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                An ML system that identifies at-risk students early.
+              </p>
+
+              <!-- Tech Tags -->
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Python</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">Pandas</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">NumPy</li>
+                <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-500/20">PostgreSQL</li>
+              </ul>
+
+              <!-- Action Button -->
+              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                  GitHub
+                </a><!-- TODO: add real repo link -->
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EXPERIENCE (Vertical Timeline)
+         ========================================================= -->
+    <section id="experience" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Journey</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-12">Experience</h2>
+
+        <ol class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-10">
+          <!-- Timeline Item 1: Microsoft AI Internship Training Program -->
+          <li class="pl-8 relative">
+            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">Microsoft AI Internship Training Program</h3>
+                  <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mt-0.5">Nirmaan Organization &middot; Nagpur (On-site)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Jul 2026 &ndash; Dec 2026
+                </span>
+              </div>
+              <ul class="mt-4 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+                <li>Selected for a competitive applied-AI program; built and delivered 5 end-to-end AI projects spanning classical ML and applied generative AI.</li>
+                <li>Deployed and benchmarked AI workloads on NVIDIA Jetson Nano, gaining hands-on edge-computing and model-optimisation experience.</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Timeline Item 2: InAmigos Foundation -->
+          <li class="pl-8 relative">
+            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">Data Research &amp; Analysis Intern</h3>
+                  <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mt-0.5">InAmigos Foundation</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Oct 19 &ndash; Nov 1, 2026
+                </span>
+              </div>
+              <ul class="mt-4 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 list-disc pl-5 leading-relaxed">
+                <li>Researched 10 NGOs across education, healthcare, women empowerment and environmental sustainability; organised the data in structured Excel spreadsheets.</li>
+                <li>Prepared an AI-powered data analysis report on AI tools in social impact research.</li>
+                <li>Compiled 15+ student opportunities across India.</li>
+                <li>Proposed 5 data-driven strategies for NGO outreach, volunteer engagement, fundraising and digital presence.</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Timeline Item 3: Leadership -->
+          <li class="pl-8 relative">
+            <span aria-hidden="true" class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Leadership</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">Co-Organizer &amp; PR Head</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">Central India Hackathon</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dec 2025 &ndash; Present</span>
+                </li>
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">Vice President</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">Data Science Department, DSSA</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Jul 2025 &ndash; Present</span>
+                </li>
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">Lead &amp; Anchor</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">Central India Hackathon</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">May &ndash; Jun 2025</span>
+                </li>
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">PR &amp; Social Media</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">Hack4Maha</span>
+                </li>
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">Socials &amp; PR</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">Hack4Brahma</span>
+                </li>
+                <li class="flex flex-col p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <span class="font-semibold text-slate-900 dark:text-white">Volunteer</span>
+                  <span class="text-sm text-accent-600 dark:text-accent-400">CodeHunt</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. EDUCATION
+         ========================================================= -->
+    <section id="education" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Academics</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">Education</h2>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-accent-500/10 text-accent-600 dark:text-accent-400 shrink-0" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">B.Tech, Computer Science &ndash; Data Science</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1">
+                Suryodaya College of Engineering and Technology, Nagpur
+              </p>
+            </div>
+          </div>
+          <span class="shrink-0 inline-flex items-center self-start sm:self-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Sep 2023 &ndash; Jun 2027
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CERTIFICATIONS & ACHIEVEMENTS
+         ========================================================= -->
+    <section id="certifications" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Recognition</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">Certifications &amp; Achievements</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-accent-500/10 text-accent-600 dark:text-accent-400 shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">Smart India Hackathon (SIH) Internal Round</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Participated at college level (Certificate of Participation).
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-500/40 dark:hover:border-accent-400/40 transition-all flex items-start gap-4">
+            <div class="p-2.5 rounded-xl bg-accent-500/10 text-accent-600 dark:text-accent-400 shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white">HackerRank 3-Star Rating</h3>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                3-Star Rating in C++ and Python.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. CONTACT
+         ========================================================= -->
+    <section id="contact" class="py-24 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">Contact</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Let's work together</h2>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="mailto:mrunalidhopte300@gmail.com"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-sm sm:text-base shadow-sm hover:border-accent-500 dark:hover:border-accent-400 transition-colors break-all">
+            <svg class="w-4 h-4 text-accent-600 dark:text-accent-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+            </svg>
+            mrunalidhopte300@gmail.com
+          </a>
+
+          <button id="copy-email-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+            </svg>
+            <span id="copy-email-label">Copy</span>
+          </button>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="https://www.linkedin.com/in/mrunali-dhopte-944a181aa" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+            </svg>
+            LinkedIn
+          </a>
+
+          <a href="https://github.com/Mrunali-ux" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-accent-500 dark:hover:border-accent-400 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+    <p>&copy; 2026 Mrunali Dhopte</p>
+  </footer>
+
+  <!-- Main JavaScript (theme toggle, mobile menu, scrollspy, fade-in, hero particles) -->
+  <script src="script.js"></script>
 </body>
 
 </html>
