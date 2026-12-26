@@ -116,8 +116,8 @@
       mobileSpineFill.style.height = `${progress * 100}%`;
     }
 
-    // Light up each milestone orb & card as the downward spine reaches it
-    const visibleItems = timelineWrapper.querySelectorAll('.exp-item:not(.hidden)');
+    // Light up each internship milestone orb & card as the downward spine reaches it
+    const visibleItems = timelineWrapper.querySelectorAll('.exp-item');
     visibleItems.forEach((item) => {
       const orb = item.querySelector('.exp-orb');
       const card = item.querySelector('.exp-step-card');
@@ -651,23 +651,7 @@
     });
   }
 
-  /* ---------- 13. EXPERIENCE TIMELINE FILTER ---------- */
-  const expFilterBtns = document.querySelectorAll('[data-exp-filter]');
-  const expItems = document.querySelectorAll('.exp-item');
-
-  expFilterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.expFilter;
-      expFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      expItems.forEach((item) => {
-        const show = filter === 'all' || item.dataset.expType === filter;
-        item.classList.toggle('hidden', !show);
-      });
-      updateExperienceTimeline();
-    });
-  });
-
-  /* ---------- 14. COPY EMAIL BUTTON ---------- */
+  /* ---------- 13. COPY EMAIL BUTTON ---------- */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   if (copyBtn && copyLabel) {
@@ -691,7 +675,8 @@
     { label: 'Go to About', hint: 'section', action: () => (location.hash = '#about') },
     { label: 'Go to Technical Skills', hint: 'section', action: () => (location.hash = '#skills') },
     { label: 'Go to Featured Projects', hint: 'section', action: () => (location.hash = '#projects') },
-    { label: 'Go to Experience Timeline', hint: 'section', action: () => (location.hash = '#experience') },
+    { label: 'Go to Internship Experience', hint: 'section', action: () => (location.hash = '#experience') },
+    { label: 'Go to Leadership & Community', hint: 'section', action: () => (location.hash = '#leadership') },
     { label: 'Go to Education', hint: 'section', action: () => (location.hash = '#education') },
     { label: 'Go to Certifications', hint: 'section', action: () => (location.hash = '#certifications') },
     { label: 'Go to Contact', hint: 'section', action: () => (location.hash = '#contact') },

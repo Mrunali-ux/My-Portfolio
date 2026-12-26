@@ -1042,29 +1042,20 @@
     </section>
 
     <!-- =========================================================
-         6. EXPERIENCE — DOWNWARD WINDING SCROLL-DRAWN TIMELINE
-            (Inspired by tim-gesemann.dev: SVG path draws downward
-             as you scroll, lighting up each milestone orb!)
+         6. INTERNSHIP EXPERIENCE — DOWNWARD SCROLL-DRAWN TIMELINE
+            (Separate from Leadership & Community below!)
          ========================================================= -->
     <section id="experience" class="py-24 sm:py-32 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-14">
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">04. Journey</span>
-              <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
-            </div>
-            <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Experience <span class="text-gradient">Timeline</span>
-            </h2>
-            <p class="mt-2 text-sm text-slate-500 dark:text-indigo-200/70">Scroll down to follow the path through my internships and leadership roles.</p>
+        <div class="mb-14">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">04. Experience</span>
+            <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
           </div>
-
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter experience timeline">
-            <button type="button" data-exp-filter="all" class="exp-filter-btn filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 transition-all">All</button>
-            <button type="button" data-exp-filter="internship" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Internships</button>
-            <button type="button" data-exp-filter="leadership" class="exp-filter-btn filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono border border-slate-300 dark:border-indigo-500/30 text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all">Leadership</button>
-          </div>
+          <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Internship <span class="text-gradient">Experience</span>
+          </h2>
+          <p class="mt-2 text-sm text-slate-500 dark:text-indigo-200/70">Scroll down to follow the path through my applied AI and data analysis internships.</p>
         </div>
 
         <!-- Timeline Wrapper -->
@@ -1072,7 +1063,7 @@
           <!-- Desktop Downward Winding S-Curve SVG Spine (drawn on scroll by script.js) -->
           <svg id="desktop-timeline-svg" aria-hidden="true"
             class="hidden lg:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-full w-40 overflow-visible"
-            viewBox="0 0 160 1000" preserveAspectRatio="none">
+            viewBox="0 0 160 600" preserveAspectRatio="none">
             <defs>
               <linearGradient id="spineGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#38bdf8" />
@@ -1088,11 +1079,11 @@
               </filter>
             </defs>
             <!-- Faint dashed guide track -->
-            <path d="M 80 0 C 80 85, 132 100, 80 185 C 28 270, 132 325, 80 415 C 28 505, 132 560, 80 650 C 28 740, 132 795, 80 885 C 50 935, 80 970, 80 1000"
+            <path d="M 80 0 C 80 90, 134 115, 80 210 C 26 305, 134 395, 80 490 C 52 540, 80 572, 80 600"
               fill="none" stroke="rgba(129, 140, 248, 0.25)" stroke-width="2.5" stroke-dasharray="6 8" vector-effect="non-scaling-stroke" />
             <!-- Glowing animated progress stroke drawn downward as you scroll -->
             <path id="desktop-spine-path"
-              d="M 80 0 C 80 85, 132 100, 80 185 C 28 270, 132 325, 80 415 C 28 505, 132 560, 80 650 C 28 740, 132 795, 80 885 C 50 935, 80 970, 80 1000"
+              d="M 80 0 C 80 90, 134 115, 80 210 C 26 305, 134 395, 80 490 C 52 540, 80 572, 80 600"
               fill="none" stroke="url(#spineGrad)" stroke-width="3.5" stroke-linecap="round"
               filter="url(#spineGlow)" vector-effect="non-scaling-stroke" />
           </svg>
@@ -1102,15 +1093,13 @@
             <div id="mobile-spine-fill" class="w-full h-0 rounded-full transition-[height] duration-100"></div>
           </div>
 
-          <!-- Alternating Downward Milestone Rows -->
-          <ol class="relative space-y-12 lg:space-y-16 py-4">
+          <!-- Alternating Downward Internship Milestones -->
+          <ol class="relative space-y-12 lg:space-y-20 py-6">
 
-            <!-- Milestone 1: Microsoft AI Internship Training Program (Left on desktop) -->
-            <li data-exp-type="internship" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-              <!-- Orb Node -->
+            <!-- Internship 1: Microsoft AI Internship Training Program (Left on desktop) -->
+            <li class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
               <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-indigo-400/70 z-10"></span>
 
-              <!-- Card (Left) -->
               <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 sm:p-7 shadow-lg lg:text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">Internship</span>
@@ -1124,7 +1113,6 @@
                 </ul>
               </div>
 
-              <!-- Big Date Callout (Right on desktop) -->
               <div class="hidden lg:flex flex-col items-start pl-4">
                 <span class="font-mono text-3xl font-bold text-gradient tracking-tight">2026</span>
                 <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Jul 2026 &ndash; Dec 2026</span>
@@ -1132,18 +1120,16 @@
               </div>
             </li>
 
-            <!-- Milestone 2: InAmigos Foundation (Right on desktop) -->
-            <li data-exp-type="internship" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            <!-- Internship 2: InAmigos Foundation (Right on desktop) -->
+            <li class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
               <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-indigo-400/70 z-10"></span>
 
-              <!-- Big Date Callout (Left on desktop) -->
               <div class="hidden lg:flex flex-col items-end pr-4 text-right">
                 <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Oct 2026</span>
                 <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Oct 19 &ndash; Nov 1, 2026</span>
                 <span class="font-mono text-xs text-slate-400 dark:text-slate-400 mt-0.5">InAmigos Foundation</span>
               </div>
 
-              <!-- Card (Right) -->
               <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 sm:p-7 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">Internship</span>
@@ -1160,103 +1146,89 @@
               </div>
             </li>
 
-            <!-- Milestone 3: Co-Organizer & PR Head, CIH (Left on desktop) -->
-            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
-
-              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
-                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Dec 2025 &ndash; Present</span>
-                </div>
-                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Co-Organizer &amp; PR Head</h3>
-                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Central India Hackathon</p>
-              </div>
-
-              <div class="hidden lg:flex flex-col items-start pl-4">
-                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Dec 2025</span>
-                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Dec 2025 &ndash; Present</span>
-              </div>
-            </li>
-
-            <!-- Milestone 4: Vice President, DSSA (Right on desktop) -->
-            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
-
-              <div class="hidden lg:flex flex-col items-end pr-4 text-right">
-                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">Jul 2025</span>
-                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Jul 2025 &ndash; Present</span>
-              </div>
-
-              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
-                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">Jul 2025 &ndash; Present</span>
-                </div>
-                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Vice President</h3>
-                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Data Science Department, DSSA</p>
-              </div>
-            </li>
-
-            <!-- Milestone 5: Lead & Anchor, CIH (Left on desktop) -->
-            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
-
-              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
-                  <span class="lg:hidden font-mono text-xs text-indigo-500 dark:text-indigo-300">May &ndash; Jun 2025</span>
-                </div>
-                <h3 class="font-mono text-lg font-bold text-slate-900 dark:text-white">Lead &amp; Anchor</h3>
-                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-300 mt-1">Central India Hackathon</p>
-              </div>
-
-              <div class="hidden lg:flex flex-col items-start pl-4">
-                <span class="font-mono text-3xl font-bold text-gradient tracking-tight">May 2025</span>
-                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">May &ndash; Jun 2025</span>
-              </div>
-            </li>
-
-            <!-- Milestone 6: Hackathon & Community Roles (Right on desktop) -->
-            <li data-exp-type="leadership" class="exp-item relative pl-12 lg:pl-0 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-              <span aria-hidden="true" class="exp-orb absolute left-[7px] lg:left-1/2 top-6 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 w-[19px] h-[19px] rounded-full bg-slate-900 border-2 border-purple-400/70 z-10"></span>
-
-              <div class="hidden lg:flex flex-col items-end pr-4 text-right">
-                <span class="font-mono text-2xl font-bold text-gradient tracking-tight">Community</span>
-                <span class="font-mono text-sm text-slate-500 dark:text-indigo-200/75 mt-1">Hackathons &amp; PR</span>
-              </div>
-
-              <div class="exp-step-card spotlight-card cosmic-card rounded-2xl p-6 shadow-lg">
-                <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30 mb-3">Community &amp; Leadership</span>
-                <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
-                  <li class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200/50 dark:border-indigo-500/15">
-                    <span class="font-semibold">PR &amp; Social Media</span>
-                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">Hack4Maha</span>
-                  </li>
-                  <li class="flex items-center justify-between gap-3 pb-2 border-b border-slate-200/50 dark:border-indigo-500/15">
-                    <span class="font-semibold">Socials &amp; PR</span>
-                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">Hack4Brahma</span>
-                  </li>
-                  <li class="flex items-center justify-between gap-3">
-                    <span class="font-semibold">Volunteer</span>
-                    <span class="font-mono text-xs text-sky-600 dark:text-sky-300">CodeHunt</span>
-                  </li>
-                </ul>
-              </div>
-            </li>
-
           </ol>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         7. EDUCATION
+         7. LEADERSHIP & COMMUNITY (Dedicated Separate Section)
          ========================================================= -->
-    <section id="education" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
+    <section id="leadership" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+        <div class="mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">05. Leadership</span>
+            <span class="h-px w-20 bg-gradient-to-r from-purple-400/70 to-transparent"></span>
+          </div>
+          <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Leadership &amp; <span class="text-gradient">Community</span>
+          </h2>
+          <p class="mt-2 text-sm text-slate-500 dark:text-indigo-200/70">Hackathons, student associations, and community initiatives I've helped lead.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Co-Organizer & PR Head -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+              <span class="font-mono text-[11px] text-slate-500 dark:text-indigo-200/70">Dec 2025 &ndash; Present</span>
+            </div>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">Co-Organizer &amp; PR Head</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">Central India Hackathon</p>
+          </div>
+
+          <!-- Vice President, DSSA -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+              <span class="font-mono text-[11px] text-slate-500 dark:text-indigo-200/70">Jul 2025 &ndash; Present</span>
+            </div>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">Vice President</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">Data Science Department, DSSA</p>
+          </div>
+
+          <!-- Lead & Anchor -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-400/30">Leadership</span>
+              <span class="font-mono text-[11px] text-slate-500 dark:text-indigo-200/70">May &ndash; Jun 2025</span>
+            </div>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">Lead &amp; Anchor</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">Central India Hackathon</p>
+          </div>
+
+          <!-- Hack4Maha -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <span class="self-start font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 mb-3">Hackathon</span>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">PR &amp; Social Media</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">Hack4Maha</p>
+          </div>
+
+          <!-- Hack4Brahma -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <span class="self-start font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 mb-3">Hackathon</span>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">Socials &amp; PR</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">Hack4Brahma</p>
+          </div>
+
+          <!-- CodeHunt -->
+          <div class="spotlight-card cosmic-card rounded-2xl p-6 shadow-lg hover:-translate-y-1 transition-all flex flex-col">
+            <span class="self-start font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30 mb-3">Community</span>
+            <h3 class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white">Volunteer</h3>
+            <p class="text-sm text-sky-600 dark:text-sky-300 mt-1">CodeHunt</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. EDUCATION
+         ========================================================= -->
+    <section id="education" class="py-24 sm:py-28 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex items-center gap-3 mb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">05. Academics</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">06. Academics</span>
           <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
         </div>
         <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">
@@ -1285,12 +1257,12 @@
     </section>
 
     <!-- =========================================================
-         8. CERTIFICATIONS & ACHIEVEMENTS
+         9. CERTIFICATIONS & ACHIEVEMENTS
          ========================================================= -->
-    <section id="certifications" class="py-24 sm:py-28 border-t border-slate-200/60 dark:border-indigo-500/15">
+    <section id="certifications" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
         <div class="flex items-center gap-3 mb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">06. Recognition</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">07. Recognition</span>
           <span class="h-px w-20 bg-gradient-to-r from-indigo-400/70 to-transparent"></span>
         </div>
         <h2 class="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-10">
@@ -1330,11 +1302,11 @@
     </section>
 
     <!-- =========================================================
-         9. CONTACT
+         10. CONTACT
          ========================================================= -->
-    <section id="contact" class="py-24 sm:py-28 band-glass border-t border-slate-200/60 dark:border-indigo-500/15">
+    <section id="contact" class="py-24 sm:py-28 border-t border-slate-200/60 dark:border-indigo-500/15">
       <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
-        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">07. Contact</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">08. Contact</span>
         <h2 class="mt-3 font-mono text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
           Let's work <span class="text-gradient">together</span>
         </h2>
