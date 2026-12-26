@@ -757,6 +757,238 @@
     });
   }
 
+  /* ---------- 16. NEURAL HOLOGRAM PORTRAIT ASSEMBLY ---------- */
+  // 530 precomputed 40x40 portrait brightness points from images/profile.jpg
+  // (works identically on file:// AND GitHub Pages without CORS canvas tainting)
+  const HOLO_GRID = 40;
+  const HOLO_DATA = '1601117012180121901220012210122201223011130221402315024160241702518025190252002521025220252302424024110321203313035140361503719039200392103822038230370904210043110451204613048140491904920049210492204923049080520905410056110581205913059140591505919059200592105922059070630806509067100691106912069130691406915069160691706918069190692006921069060730707508077090791007911079120791307914079150791607917079180791907920079210790608507087080890908910089110891208913089140891508916089170891808919089200892108906097070990809909099100991109912099130991409915099160991709918099190992009921099220990610907109081090910910109111091210913109141091510916109171091810919109201092110922109031120711908119091191011911119121191311914119151191611917119181191911920119211192211903123071290812909129101291112912129131291412915129161291712918129191292012921129021320313507139081390913910139111391213913139141391513916139171391813919139201390214303146071490814909149101491114912149131491414915149161491714918149191490215403157071590915910159111591215913159141591515916159171591815919159011610216403167091691016911169121691316914169151691616917169021751017911179121791317914179151791617917179011820218511189121891318914189151891618917189181891918901192021950719911199121991319914199151991619917199181991919901202022050320910209112091220913209142091520916209172091820901212022151021911219122191321914219152191621917219182191921901222092291022911229122291322914229152291622917229182291922901231022340323704239052390823909239102391123912239132391423915239162391723902244032470424908249092491024911249122491324914249152491624917249022530325607259082590925910259112591225913259142591725918259192590226203265042680626907269082690926910269112691226913269142691726918269192690327304276052790627907279082790927910279112791227913279142791827919279292793027903282042850528806289072890828909289102891128912289132891428918289192893028904293052960629907299082990929910299112991229913299142991729918299192990430205304063070730908309093091030911309123091330914309153091730918309193092030921309053120631507317083190931910319113191231913319143191531916319173191831919319203192131922319063230732508327093291032911329123291332914329153291632917329183291932920329213292232923329073330833509337103391133912339133391433915339163391733918339193392033921339223392333908342093441034611348123491334914349153491634917349183491934920349213492234923349313420935210353113551235613358143591535916359173591835919359203592135922359233592435911362123631336514366153671636717368183681936920369213682236823367243671337214373153741637417375183751937520375213752237523374243741638117382183821938220382213822238223381';
+
+  const holoStage = document.getElementById('holo-stage');
+  const holoCanvas = document.getElementById('holo-canvas');
+  const holoPhoto = document.getElementById('holo-photo');
+  const holoScanBeam = document.getElementById('holo-scan-beam');
+  const holoReplayBtn = document.getElementById('holo-replay');
+  const holoStatus = document.getElementById('holo-status');
+
+  if (holoStage && holoCanvas && holoPhoto) {
+    if (prefersReducedMotion) {
+      holoStage.classList.add('holo-ready');
+      holoPhoto.style.opacity = '1';
+    } else {
+      const hCtx = holoCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rawPoints = [];
+      for (let i = 0; i < HOLO_DATA.length; i += 5) {
+        rawPoints.push({
+          gx: parseInt(HOLO_DATA.slice(i, i + 2), 10),
+          gy: parseInt(HOLO_DATA.slice(i + 2, i + 4), 10),
+          lum: parseInt(HOLO_DATA.slice(i + 4, i + 5), 10) / 9,
+        });
+      }
+
+      let cw = 0;
+      let ch = 0;
+      let lensSize = 0;
+      let offsetX = 0;
+      let offsetY = 0;
+      let holoNodes = [];
+      let orbitSparks = [];
+      let holoStart = 0;
+      let holoRaf = 0;
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function sizeHoloCanvas() {
+        const stageRect = holoStage.getBoundingClientRect();
+        const canvasRect = holoCanvas.getBoundingClientRect();
+        cw = Math.max(1, canvasRect.width);
+        ch = Math.max(1, canvasRect.height);
+        lensSize = Math.max(1, stageRect.width);
+        offsetX = (cw - lensSize) / 2;
+        offsetY = (ch - lensSize) / 2;
+        holoCanvas.width = Math.floor(cw * dpr);
+        holoCanvas.height = Math.floor(ch * dpr);
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function buildHoloNodes() {
+        const cx = cw / 2;
+        const cy = ch / 2;
+        const step = lensSize / HOLO_GRID;
+        const colors = ['#38bdf8', '#818cf8', '#c084fc', '#e0f2fe'];
+
+        holoNodes = rawPoints.map((pt, idx) => {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = lensSize * (0.62 + Math.random() * 0.42);
+          return {
+            sx: cx + Math.cos(angle) * dist,
+            sy: cy + Math.sin(angle) * dist,
+            tx: offsetX + (pt.gx + 0.5) * step,
+            ty: offsetY + (pt.gy + 0.5) * step,
+            lum: pt.lum,
+            delay: Math.random() * 0.32,
+            color: colors[idx % colors.length],
+            r: step * (0.28 + pt.lum * 0.44),
+          };
+        });
+
+        // Subtle shimmering sparks orbiting the hologram after materialization
+        orbitSparks = Array.from({ length: 18 }, () => ({
+          angle: Math.random() * Math.PI * 2,
+          radius: lensSize * (0.53 + Math.random() * 0.14),
+          speed: (Math.random() * 0.008 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+          size: Math.random() * 1.8 + 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        }));
+      }
+
+      function renderHoloFrame(now) {
+        if (!holoStart) holoStart = now;
+        const elapsed = (now - holoStart) / 1000;
+        hCtx.clearRect(0, 0, cw, ch);
+
+        const GATHER_END = 1.85;
+        const SCAN_START = 1.75;
+        const SCAN_END = 3.1;
+
+        // 1) Update status text cleanly
+        if (holoStatus) {
+          if (elapsed < SCAN_START) holoStatus.textContent = 'assembling hologram...';
+          else if (elapsed < SCAN_END) holoStatus.textContent = 'materializing...';
+          else holoStatus.textContent = 'click to replay';
+        }
+
+        // 2) Draw converging synaptic threads during assembly
+        if (elapsed < GATHER_END + 0.2) {
+          const lineFade = elapsed < GATHER_END ? 0.22 * (1 - Math.max(0, elapsed - 1.1) / 0.75) : 0;
+          if (lineFade > 0.01) {
+            hCtx.lineWidth = 0.7;
+            hCtx.strokeStyle = `rgba(56, 189, 248, ${lineFade})`;
+            hCtx.beginPath();
+            for (let i = 0; i < holoNodes.length; i += 7) {
+              const a = holoNodes[i];
+              const b = holoNodes[(i + 13) % holoNodes.length];
+              const ta = easeOutCubic(Math.min(1, Math.max(0, (elapsed - a.delay) / 1.35)));
+              const tb = easeOutCubic(Math.min(1, Math.max(0, (elapsed - b.delay) / 1.35)));
+              const ax = a.sx + (a.tx - a.sx) * ta;
+              const ay = a.sy + (a.ty - a.sy) * ta;
+              const bx = b.sx + (b.tx - b.sx) * tb;
+              const by = b.sy + (b.ty - b.sy) * tb;
+              hCtx.moveTo(ax, ay);
+              hCtx.lineTo(bx, by);
+            }
+            hCtx.stroke();
+          }
+        }
+
+        // 3) Scanline beam reveal of real photo
+        if (elapsed >= SCAN_START && elapsed <= SCAN_END) {
+          const p = (elapsed - SCAN_START) / (SCAN_END - SCAN_START);
+          holoStage.classList.add('holo-ready');
+          holoPhoto.style.opacity = `${Math.min(0.92, p * 1.15)}`;
+          if (holoScanBeam) {
+            holoScanBeam.style.opacity = `${Math.sin(p * Math.PI)}`;
+            holoScanBeam.style.top = `${p * 100}%`;
+          }
+        } else if (elapsed > SCAN_END) {
+          holoStage.classList.add('holo-ready');
+          holoPhoto.style.opacity = '';
+          if (holoScanBeam) holoScanBeam.style.opacity = '0';
+        }
+
+        // 4) Draw neural portrait dots converging -> holding -> dissolving into hologram
+        const dotMasterAlpha =
+          elapsed < SCAN_START
+            ? 1
+            : Math.max(0, 1 - (elapsed - SCAN_START) / (SCAN_END - SCAN_START));
+
+        if (dotMasterAlpha > 0.01) {
+          for (let i = 0; i < holoNodes.length; i += 1) {
+            const n = holoNodes[i];
+            const progress = Math.min(1, Math.max(0, (elapsed - n.delay) / 1.35));
+            const e = easeOutCubic(progress);
+            const x = n.sx + (n.tx - n.sx) * e;
+            const y = n.sy + (n.ty - n.sy) * e;
+
+            // Gentle drift shimmer once dots lock into place
+            const jitter = progress >= 1 ? Math.sin(elapsed * 5 + i) * 0.4 : 0;
+            const alpha = (0.3 + n.lum * 0.7) * dotMasterAlpha;
+
+            hCtx.beginPath();
+            hCtx.arc(x + jitter, y + jitter, n.r, 0, Math.PI * 2);
+            hCtx.fillStyle = n.color;
+            hCtx.globalAlpha = alpha;
+            hCtx.fill();
+          }
+          hCtx.globalAlpha = 1;
+        }
+
+        // 5) Draw gentle orbital sparks around the materialized hologram
+        if (elapsed >= SCAN_START) {
+          const sparkFade = Math.min(1, (elapsed - SCAN_START) / 0.8);
+          const cx = cw / 2;
+          const cy = ch / 2;
+          for (const sp of orbitSparks) {
+            sp.angle += sp.speed;
+            const sx = cx + Math.cos(sp.angle) * sp.radius;
+            const sy = cy + Math.sin(sp.angle) * sp.radius;
+            hCtx.beginPath();
+            hCtx.arc(sx, sy, sp.size * 2.2, 0, Math.PI * 2);
+            hCtx.fillStyle = sp.color;
+            hCtx.globalAlpha = 0.14 * sparkFade;
+            hCtx.fill();
+
+            hCtx.beginPath();
+            hCtx.arc(sx, sy, sp.size, 0, Math.PI * 2);
+            hCtx.globalAlpha = 0.78 * sparkFade;
+            hCtx.fill();
+          }
+          hCtx.globalAlpha = 1;
+        }
+
+        holoRaf = window.requestAnimationFrame(renderHoloFrame);
+      }
+
+      function startHologram() {
+        if (holoRaf) window.cancelAnimationFrame(holoRaf);
+        holoStage.classList.remove('holo-ready');
+        holoPhoto.style.opacity = '0';
+        if (holoScanBeam) holoScanBeam.style.opacity = '0';
+        sizeHoloCanvas();
+        buildHoloNodes();
+        holoStart = 0;
+        holoRaf = window.requestAnimationFrame(renderHoloFrame);
+      }
+
+      startHologram();
+
+      holoStage.addEventListener('click', startHologram);
+      holoStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          startHologram();
+        }
+      });
+      if (holoReplayBtn) {
+        holoReplayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startHologram();
+        });
+      }
+
+      let holoResizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(holoResizeTimer);
+        holoResizeTimer = setTimeout(() => {
+          sizeHoloCanvas();
+          buildHoloNodes();
+        }, 250);
+      });
+    }
+  }
+
   /* ---------- Global Keyboard Shortcuts ---------- */
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
