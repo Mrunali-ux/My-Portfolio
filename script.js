@@ -190,7 +190,7 @@
   /* ---------- 7. TYPING TAGLINE ---------- */
   const typingEl = document.getElementById('typing-text');
   if (typingEl && !prefersReducedMotion) {
-    const phrases = ['Python Developer', 'AI/ML & Generative AI', 'Data Analytics'];
+    const phrases = ['Full Stack Developer', 'AI/ML & Generative AI', 'Data Analytics'];
     let pIdx = 0;
     let cIdx = phrases[0].length;
     let deleting = false;
